@@ -11,17 +11,9 @@ class Modul extends Model
 
     protected $table = 'modul';
     protected $connection = 'master_sys';
-    protected $fillable = [
-        'kode',
-        'nama',
-        'keterangan',
-        'icon',
-        'background',
-        'is_enable',
-        'created_by',
-        'updated_by',
-        'deleted_by'
-    ];
+    protected $fillable = ['kode', 'nama', 'keterangan', 'icon', 'background', 'is_enable', 'created_by', 'updated_by', 'deleted_by'];
+
+    protected $hidden = ['pivot'];
 
     public function grup_modul()
     {

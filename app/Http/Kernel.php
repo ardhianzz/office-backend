@@ -64,5 +64,8 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'jwt.verify' => \App\Http\Middleware\JwtMiddleware::class,
+        'user.agent' => \App\Http\Middleware\ValidateUserAgent::class,
+        'user.log' => \App\Http\Middleware\UserLogMiddleware::class,
+        'module.access' => \App\Http\Middleware\CheckModuleAccess::class,
     ];
 }

@@ -74,6 +74,12 @@ class User extends Authenticatable implements JWTSubject
         return $this->belongsToMany('App\Models\Master\GrupModul', 'user_grup_modul', 'id_user', 'id_grup_modul');
     }
 
+
+    public function user_grup_modul()
+    {
+        return $this->hasOne('App\Models\Master\UserGrupModul', 'id_user');
+    }
+
     public function getJWTIdentifier()
     {
         return $this->getKey();

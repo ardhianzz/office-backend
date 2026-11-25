@@ -24,19 +24,23 @@ class JabatanUnit extends Model
         'deleted_by'
     ];
 
+    protected $hidden = [
+        'pivot',
+    ];
+
     public function jabatan()
     {
-    	return $this->belongsTo('App\Models\Master\Jabatan', 'id_jabatan')->withTrashed();
+        return $this->belongsTo('App\Models\Master\Jabatan', 'id_jabatan')->withTrashed();
     }
 
     public function unit()
     {
-    	return $this->belongsTo('App\Models\Master\Unit', 'id_unit')->withTrashed();
+        return $this->belongsTo('App\Models\Master\Unit', 'id_unit')->withTrashed();
     }
 
     public function parent()
     {
-    	return $this->belongsTo('App\Models\Master\JabatanUnit', 'id_parent')->withTrashed();
+        return $this->belongsTo('App\Models\Master\JabatanUnit', 'id_parent')->withTrashed();
     }
 
     public function user()
