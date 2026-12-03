@@ -4,31 +4,25 @@ namespace App\Http\Controllers\AdminHRD;
 
 use App\Http\Controllers\Controller;
 use App\Models\Master\JabatanUnit;
+use App\Services\UserLogService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class JabatanUnitController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, UserLogService $logService)
     {
-        $query = JabatanUnit::query()->select([
-            'id',
-            'kode',
-            'id_jabatan',
-            'id_unit',
-            'is_nama_jabatan_unit',
-            'is_single',
-            'id_parent',
-        ])->with(['jabatan:id,nama,nama_en', 'unit:id,nama']);
+        $query = JabatanUnit::query()
+            ->select(['id', 'kode', 'id_jabatan', 'id_unit', 'is_nama_jabatan_unit', 'is_single', 'id_parent'])
+            ->with(['jabatan:id,nama,nama_en', 'unit:id,nama']);
 
         if ($request->filled('search')) {
             $search = $request->search;
 
             $query->where(function ($q) use ($search) {
                 $q->whereHas('jabatan', function ($j) use ($search) {
-                    $j->where('nama', 'ILIKE', "%{$search}%")
-                        ->orWhere('nama_en', 'ILIKE', "%{$search}%");
+                    $j->where('nama', 'ILIKE', "%{$search}%")->orWhere('nama_en', 'ILIKE', "%{$search}%");
                 })->orWhereHas('unit', function ($u) use ($search) {
                     $u->where('nama', 'ILIKE', "%{$search}%");
                 });
@@ -43,6 +37,8 @@ class JabatanUnitController extends Controller
             $query->where('id_unit', $request->id_unit);
         }
 
+        $logService->view('Melihat daftar Jabatan Unit pada modul Admin HRD');
+
         $data = $query->orderBy('id', 'desc')->paginate($request->input('per_page', 10));
 
         return response()->json([
@@ -51,10 +47,10 @@ class JabatanUnitController extends Controller
             'data' => $data,
         ]);
     }
-    
-    public function show($id)
+
+    public function show($id, UserLogService $logService)
     {
-        $data = JabatanUnit::with(['jabatan:id,nama,nama_en', 'jabatan.divisi:id,nama', 'unit:id,nama'])->find($id);
+        $data = JabatanUnit::with(['jabatan:id,nama,nama_en', 'unit:id,nama'])->find($id);
 
         if (!$data) {
             return response()->json(
@@ -66,12 +62,14 @@ class JabatanUnitController extends Controller
             );
         }
 
+        $logService->view("Melihat detail jabatan ID {$data->id}");
+
         return response()->json([
             'status' => true,
             'data' => $data,
         ]);
     }
-    public function store(Request $request)
+    public function store(Request $request, UserLogService $logService)
     {
         $validator = Validator::make($request->all(), [
             'id_jabatan' => 'required|integer|exists:master_sys.jabatan,id',
@@ -106,16 +104,18 @@ class JabatanUnitController extends Controller
             'id_unit' => $request->id_unit,
         ]);
 
+        $logService->auditModel('CREATE', $data, null, $data->only(['id', 'kode', 'id_jabatan', 'id_unit', 'is_nama_jabatan_unit', 'is_single', 'id_parent']));
+
         return response()->json(
             [
                 'status' => true,
                 'message' => 'Mapping jabatan-unit berhasil ditambahkan',
-                'data' => $data->load(['jabatan', 'jabatan.divisi', 'unit']),
+                'data' => $data->load(['jabatan', 'unit']),
             ],
             201,
         );
     }
-    public function update(Request $request)
+    public function update(Request $request, UserLogService $logService)
     {
         $validator = Validator::make($request->all(), [
             'id' => 'required|integer|exists:master_sys.jabatan_unit,id',
@@ -161,18 +161,23 @@ class JabatanUnitController extends Controller
             );
         }
 
+        // Simpan data sebelum perubahan
+        $oldValues = $data->only(['id', 'kode', 'id_jabatan', 'id_unit', 'is_nama_jabatan_unit', 'is_single', 'id_parent']);
+
         $data->update([
             'id_jabatan' => $request->id_jabatan,
             'id_unit' => $request->id_unit,
         ]);
 
+        $logService->auditModel('UPDATE', $data, $oldValues, $data->only(['id', 'kode', 'id_jabatan', 'id_unit', 'is_nama_jabatan_unit', 'is_single', 'id_parent']));
+
         return response()->json([
             'status' => true,
             'message' => 'Mapping jabatan-unit berhasil diperbarui',
-            'data' => $data->load(['jabatan', 'jabatan.divisi', 'unit']),
+            'data' => $data->load(['jabatan', 'unit']),
         ]);
     }
-    public function destroy(Request $request)
+    public function destroy(Request $request, UserLogService $logService)
     {
         $validator = Validator::make($request->all(), [
             'id' => 'required|integer|exists:master_sys.jabatan_unit,id',
@@ -202,6 +207,8 @@ class JabatanUnitController extends Controller
                 422,
             );
         }
+
+        $logService->auditModel('DELETE', $data, $data->only(['id', 'kode', 'id_jabatan', 'id_unit', 'is_nama_jabatan_unit', 'is_single', 'id_parent']), null);
 
         $data->delete();
 

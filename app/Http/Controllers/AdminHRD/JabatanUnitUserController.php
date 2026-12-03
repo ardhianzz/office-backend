@@ -7,13 +7,14 @@ use App\Models\Master\User;
 use App\Models\Master\JabatanUnit;
 use App\Models\Master\JabatanUnitUser;
 use App\Models\Master\Unit;
+use App\Services\UserLogService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class JabatanUnitUserController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, UserLogService $logService)
     {
         $query = JabatanUnitUser::query()
             ->select(['id', 'kode', 'id_user', 'id_jabatan_unit', 'id_jenis_juu', 'id_unit_khusus', 'tanggal_mulai', 'tanggal_selesai', 'id_parent'])
@@ -59,6 +60,8 @@ class JabatanUnitUserController extends Controller
             }
         }
 
+        $logService->view('Melihat daftar Jabatan Unit User pada modul Admin HRD');
+
         $data = $query->orderBy('id', 'desc')->paginate($request->input('per_page', 10));
 
         return response()->json([
@@ -68,7 +71,7 @@ class JabatanUnitUserController extends Controller
         ]);
     }
 
-    public function show($id)
+    public function show($id, UserLogService $logService)
     {
         $data = JabatanUnitUser::query()
             ->select(['id', 'kode', 'id_user', 'id_jabatan_unit', 'id_jenis_juu', 'id_unit_khusus', 'tanggal_mulai', 'tanggal_selesai', 'id_parent'])
@@ -85,13 +88,15 @@ class JabatanUnitUserController extends Controller
             );
         }
 
+        $logService->view("Melihat detail mapping jabatan-unit ID {$data->id}");
+
         return response()->json([
             'status' => true,
             'data' => $data,
         ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request, UserLogService $logService)
     {
         $validator = Validator::make($request->all(), [
             'kode' => 'nullable|string|max:100',
@@ -179,17 +184,19 @@ class JabatanUnitUserController extends Controller
             return $juu;
         });
 
+        $logService->auditModel('CREATE', $data, null, $data->only(['id', 'kode', 'id_jabatan', 'id_unit', 'is_nama_jabatan_unit', 'is_single', 'id_parent']));
+
         return response()->json(
             [
                 'status' => true,
                 'message' => 'Riwayat jabatan pegawai berhasil ditambahkan',
-                'data' => $data->load(['user.profil_user', 'jabatan_unit.divisi', 'jabatan_unit.unit', 'unit_khusus']),
+                'data' => $data->load(['user.profil_user', 'jabatan_unit.unit', 'unit_khusus']),
             ],
             201,
         );
     }
 
-    public function update(Request $request)
+    public function update(Request $request, UserLogService $logService)
     {
         $validator = Validator::make($request->all(), [
             'id' => 'required|integer',
@@ -266,6 +273,8 @@ class JabatanUnitUserController extends Controller
             );
         }
 
+        $oldValues = $juu->only(['id', 'kode', 'id_jabatan', 'id_unit', 'is_nama_jabatan_unit', 'is_single', 'id_parent']);
+
         $juu->update([
             'kode' => $request->kode,
             'id_user' => $request->id_user,
@@ -277,13 +286,15 @@ class JabatanUnitUserController extends Controller
             'id_parent' => $request->id_parent,
         ]);
 
+        $logService->auditModel('UPDATE', $juu, $oldValues, $juu->only(['id', 'kode', 'id_jabatan', 'id_unit', 'is_nama_jabatan_unit', 'is_single', 'id_parent']));
+
         return response()->json([
             'status' => true,
             'message' => 'Riwayat jabatan berhasil diperbarui',
-            'data' => $juu->load(['user.profil_user', 'jabatan_unit.divisi', 'jabatan_unit.unit', 'unit_khusus']),
+            'data' => $juu->load(['user.profil_user', 'jabatan_unit.unit', 'unit_khusus']),
         ]);
     }
-    public function destroy(Request $request)
+    public function destroy(Request $request, UserLogService $logService)
     {
         $validator = Validator::make($request->all(), [
             'id' => 'required|integer',
@@ -325,6 +336,8 @@ class JabatanUnitUserController extends Controller
                 422,
             );
         }
+
+        $logService->auditModel('DELETE', $juu, $juu->only(['id', 'kode', 'id_jabatan', 'id_unit', 'is_nama_jabatan_unit', 'is_single', 'id_parent']), null);
 
         $juu->delete();
 

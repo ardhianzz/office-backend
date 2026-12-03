@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 class JabatanController extends Controller
 {
     // GET: Daftar jabatan
-    public function index(Request $request)
+    public function index(Request $request, UserLogService $logService)
     {
         $jabatan = Jabatan::query()
             ->select(['id', 'nama', 'nama_en', 'level'])
@@ -26,6 +26,8 @@ class JabatanController extends Controller
             ->orderBy('nama')
             ->paginate($request->input('per_page', 10));
 
+        $logService->view('Melihat daftar Jabatan pada modul Admin HRD');
+
         return response()->json([
             'success' => true,
             'message' => 'Data jabatan berhasil diambil.',
@@ -34,7 +36,7 @@ class JabatanController extends Controller
     }
 
     // POST: Detail jabatan
-    public function show(Request $request)
+    public function show(Request $request, UserLogService $logService)
     {
         $validated = $request->validate([
             'id' => 'required|integer',
@@ -55,6 +57,8 @@ class JabatanController extends Controller
             );
         }
 
+        $logService->view("Melihat detail jabatan ID {$jabatan->id}");
+
         return response()->json([
             'success' => true,
             'message' => 'Detail jabatan berhasil diambil.',
@@ -66,41 +70,26 @@ class JabatanController extends Controller
     public function store(Request $request, UserLogService $logService)
     {
         $validated = $request->validate([
-            'id_divisi' => 'required|integer',
             'nama' => 'required|string|max:150',
             'nama_en' => 'nullable|string|max:150',
         ]);
 
-        // Periksa divisi
-        $divisi = Divisi::query()->where('id', $validated['id_divisi'])->where('is_active', true)->first();
-
-        if (!$divisi) {
-            return response()->json(
-                [
-                    'success' => false,
-                    'message' => 'Divisi tidak ditemukan atau sudah tidak aktif.',
-                ],
-                404,
-            );
-        }
-
         // Simpan jabatan
         $jabatan = DB::connection('master_sys')->transaction(function () use ($validated) {
             return Jabatan::create([
-                'id_divisi' => $validated['id_divisi'],
                 'nama' => $validated['nama'],
                 'nama_en' => $validated['nama_en'] ?? null,
             ]);
         });
 
         // Audit log
-        $logService->auditModel('CREATE', $jabatan, null, $jabatan->only(['id_divisi', 'nama', 'nama_en']));
+        $logService->auditModel('CREATE', $jabatan, null, $jabatan->only(['nama', 'nama_en']));
 
         return response()->json(
             [
                 'success' => true,
                 'message' => 'Jabatan berhasil ditambahkan.',
-                'data' => $jabatan->load('divisi:id,kode,nama,nama_en'),
+                'data' => $jabatan,
             ],
             201,
         );
@@ -111,7 +100,6 @@ class JabatanController extends Controller
     {
         $validated = $request->validate([
             'id' => 'required|integer',
-            'id_divisi' => 'sometimes|required|integer',
             'nama' => 'sometimes|required|string|max:150',
             'nama_en' => 'sometimes|nullable|string|max:150',
         ]);
@@ -126,21 +114,6 @@ class JabatanController extends Controller
                 ],
                 404,
             );
-        }
-
-        // Periksa divisi jika diubah
-        if (array_key_exists('id_divisi', $validated)) {
-            $divisi = Divisi::query()->where('id', $validated['id_divisi'])->where('is_active', true)->first();
-
-            if (!$divisi) {
-                return response()->json(
-                    [
-                        'success' => false,
-                        'message' => 'Divisi tidak ditemukan atau sudah tidak aktif.',
-                    ],
-                    404,
-                );
-            }
         }
 
         // Data lama
