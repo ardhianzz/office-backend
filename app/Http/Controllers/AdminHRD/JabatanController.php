@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\Controller;
 use App\Models\Master\Jabatan;
-use App\Models\Master\Divisi;
 use App\Services\UserLogService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
