@@ -11,36 +11,23 @@ class JabatanUnit extends Model
 
     protected $table = 'jabatan_unit';
     protected $connection = 'master_sys';
-    protected $fillable = [
-        'kode',
-        'level',
-        'id_jabatan',
-        'id_unit',
-        'id_parent',
-        'is_single',
-        'is_nama_jabatan_unit',
-        'created_by',
-        'updated_by',
-        'deleted_by'
-    ];
 
-    protected $hidden = [
-        'pivot',
-    ];
+    
+    protected $hidden = ['pivot'];
 
     public function jabatan()
     {
-        return $this->belongsTo('App\Models\Master\Jabatan', 'id_jabatan')->withTrashed();
+        return $this->belongsTo('App\Models\Master\Jabatan', 'id_jabatan');
     }
 
     public function unit()
     {
-        return $this->belongsTo('App\Models\Master\Unit', 'id_unit')->withTrashed();
+        return $this->belongsTo('App\Models\Master\Unit', 'id_unit');
     }
 
     public function parent()
     {
-        return $this->belongsTo('App\Models\Master\JabatanUnit', 'id_parent')->withTrashed();
+        return $this->belongsTo('App\Models\Master\JabatanUnit', 'id_parent');
     }
 
     public function user()

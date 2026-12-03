@@ -20,7 +20,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Direktur Utama',
                 'nama_en' => 'President Director',
                 'alias' => 'Dirut',
-                'level' => 1,
+                'level' => 11,
                 'is_direksi' => TRUE
             ],
             [ /* 2 */
@@ -28,15 +28,15 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Sekretaris Perusahaan',
                 'nama_en' => 'Corporate Secretary',
                 'alias' => 'Sekper',
-                'level' => 2,
+                'level' => 11,
                 'is_direksi' => TRUE
             ],
             [ /* 3 */
-                'kode' => NULL,
+                'kode' => 'SMK',
                 'nama' => 'Senior Manager Keuangan & Umum',
                 'nama_en' => 'Senior Manager of Finance & General Affairs',
                 'alias' => NULL,
-                'level' => 3,
+                'level' => 11,
                 'is_direksi' => FALSE
             ],
             [ /* 4 */
@@ -44,7 +44,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Direktur Keuangan & Umum',
                 'nama_en' => 'Finance & General Affairs Director',
                 'alias' => 'Dirkeum',
-                'level' => 2,
+                'level' => 11,
                 'is_direksi' => TRUE
             ],
             [ /* 5 */
@@ -52,7 +52,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Direktur Teknik & Operasi',
                 'nama_en' => 'Technical & Operations Director',
                 'alias' => 'Dirtekop',
-                'level' => 2,
+                'level' => 11,
                 'is_direksi' => TRUE
             ],
             [ /* 6 */
@@ -60,7 +60,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Direktur Proyek',
                 'nama_en' => 'Project Director',
                 'alias' => 'Dirpro',
-                'level' => 2,
+                'level' => 11,
                 'is_direksi' => TRUE
             ],
             [ /* 7 */
@@ -68,7 +68,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf Keuangan',
                 'nama_en' => 'Finance Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 8 */
@@ -76,7 +76,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Manager Pengadaan',
                 'nama_en' => 'Purchasing Manager',
                 'alias' => NULL,
-                'level' => 4,
+                'level' => 8,
                 'is_direksi' => FALSE
             ],
             [ /* 9 */
@@ -84,7 +84,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Asisten Manager SDM & Umum',
                 'nama_en' => 'HR & GA Asisstant Manager',
                 'alias' => NULL,
-                'level' => 5,
+                'level' => 6,
                 'is_direksi' => FALSE
             ],
             [ /* 10 */
@@ -92,7 +92,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Sekretaris Junior',
                 'nama_en' => 'Junior Secretary',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 11 */
@@ -100,7 +100,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf Pajak',
                 'nama_en' => 'Tax Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 12 */
@@ -108,7 +108,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf Keuangan Umum',
                 'nama_en' => 'General Finance Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 13 */
@@ -116,7 +116,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Asisten Direktur Teknik & Operasi',
                 'nama_en' => 'Senior Engineer to Technical & Operation Director',
                 'alias' => NULL,
-                'level' => 3,
+                'level' => 8,
                 'is_direksi' => FALSE
             ],
             [ /* 14 */
@@ -124,7 +124,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Sekretaris Senior',
                 'nama_en' => 'Senior Secretary',
                 'alias' => NULL,
-                'level' => 5,
+                'level' => 2,
                 'is_direksi' => FALSE
             ],
             [ /* 15 */
@@ -132,7 +132,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf Pengadaan',
                 'nama_en' => 'Purchasing Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 16 */
@@ -140,7 +140,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Keuangan',
                 'nama_en' => 'Finance Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 17 */
@@ -148,7 +148,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Pajak',
                 'nama_en' => 'Tax Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 18 */
@@ -156,7 +156,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Resepsionis',
                 'nama_en' => 'Receptionist',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 19 */
@@ -164,7 +164,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Manager Keuangan',
                 'nama_en' => 'Finance Manager',
                 'alias' => NULL,
-                'level' => 4,
+                'level' => 8,
                 'is_direksi' => FALSE
             ],
             [ /* 20 */
@@ -172,7 +172,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf Teknologi Informasi',
                 'nama_en' => 'IT Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 21 */
@@ -180,7 +180,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Manager Akuntansi',
                 'nama_en' => 'Accounting Manager',
                 'alias' => NULL,
-                'level' => 4,
+                'level' => 8,
                 'is_direksi' => FALSE
             ],
             [ /* 22 */
@@ -188,7 +188,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Pengadaan',
                 'nama_en' => 'Purchasing Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 23 */
@@ -196,7 +196,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Akuntansi',
                 'nama_en' => 'Accounting Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 24 */
@@ -204,7 +204,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf SDM & Umum',
                 'nama_en' => 'HR & GA Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 25 */
@@ -212,7 +212,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Asisten Manager Operasi',
                 'nama_en' => 'Assistant Manager of Operations',
                 'alias' => NULL,
-                'level' => 5,
+                'level' => 6,
                 'is_direksi' => FALSE
             ],
             [ /* 26 */
@@ -220,7 +220,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Coal Handling',
                 'nama_en' => 'Coal Handling Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 27 */
@@ -228,7 +228,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Boiler & Ash',
                 'nama_en' => 'Boiler & Ash Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 28 */
@@ -236,7 +236,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Operasi',
                 'nama_en' => 'Operation Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 29 */
@@ -244,7 +244,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Listrik',
                 'nama_en' => 'Electric Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 30 */
@@ -252,7 +252,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Electric & Instrument BOP',
                 'nama_en' => 'Electric & Instrument BOP Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 31 */
@@ -260,7 +260,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Asisten Manager Pemeliharaan',
                 'nama_en' => 'Assistant Manager of Maintenance',
                 'alias' => NULL,
-                'level' => 5,
+                'level' => 6,
                 'is_direksi' => FALSE
             ],
             [ /* 32 */
@@ -268,7 +268,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Instrument & Control',
                 'nama_en' => 'Instrument & Control Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 33 */
@@ -276,7 +276,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'General Manager',
                 'nama_en' => 'General Manager',
                 'alias' => NULL,
-                'level' => 4,
+                'level' => 10,
                 'is_direksi' => FALSE
             ],
             [ /* 34 */
@@ -284,7 +284,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Turbin',
                 'nama_en' => 'Turbin Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 35 */
@@ -292,7 +292,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Asisten Manager Project Mechanical Engineer',
                 'nama_en' => 'Assistant Manager of Project Mechanical Engineer',
                 'alias' => NULL,
-                'level' => 5,
+                'level' => 6,
                 'is_direksi' => FALSE
             ],
             [ /* 36 */
@@ -300,7 +300,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Project Electrical Engineer',
                 'nama_en' => 'Project Electrical Engineer Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 37 */
@@ -308,7 +308,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Asisten Manager Project Senior Engineer',
                 'nama_en' => 'Assistant Manager of Project Senior Engineer',
                 'alias' => NULL,
-                'level' => 5,
+                'level' => 6,
                 'is_direksi' => FALSE
             ],
             [ /* 38 */
@@ -316,7 +316,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Marine Civil Engineer',
                 'nama_en' => 'Marine Civil Engineer Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 39 */
@@ -324,7 +324,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Project Civil Engineer',
                 'nama_en' => 'Project Civil Engineer Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 40 */
@@ -332,7 +332,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Project Secretary',
                 'nama_en' => 'Project Secretary',
                 'alias' => NULL,
-                'level' => 5,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 41 */
@@ -340,7 +340,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Project Mechanical Junior Engineer',
                 'nama_en' => 'Project Mechanical Junior Engineer Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 42 */
@@ -348,7 +348,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Project Manager',
                 'nama_en' => 'Project Manager',
                 'alias' => NULL,
-                'level' => 4,
+                'level' => 8,
                 'is_direksi' => FALSE
             ],
             [ /* 43 */
@@ -356,7 +356,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Senior Project Consultant',
                 'nama_en' => 'Senior Project Consultant',
                 'alias' => NULL,
-                'level' => 3,
+                'level' => 9,
                 'is_direksi' => FALSE
             ],
             [ /* 44 */
@@ -364,7 +364,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Sekretaris Site',
                 'nama_en' => 'Sekretaris Site',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 45 */
@@ -372,7 +372,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Manager Engineering',
                 'nama_en' => 'Engineering Manager',
                 'alias' => NULL,
-                'level' => 4,
+                'level' => 8,
                 'is_direksi' => FALSE
             ],
             [ /* 46 */
@@ -380,7 +380,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Warehouse',
                 'nama_en' => 'Warehouse Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 47 */
@@ -388,7 +388,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Electric & IC Inventory',
                 'nama_en' => 'Electric & IC Inventory Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 48 */
@@ -396,7 +396,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Manager Warehouse & Inventory',
                 'nama_en' => 'Warehouse & Inventory Manager',
                 'alias' => NULL,
-                'level' => 4,
+                'level' => 8,
                 'is_direksi' => FALSE
             ],
             [ /* 49 */
@@ -404,7 +404,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Asisten Manager Keuangan & Administrasi',
                 'nama_en' => 'Assistant Manager of Finance & Administration',
                 'alias' => NULL,
-                'level' => 5,
+                'level' => 6,
                 'is_direksi' => FALSE
             ],
             [ /* 50 */
@@ -412,7 +412,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Sipil',
                 'nama_en' => 'Civil Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 51 */
@@ -420,7 +420,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf Mechanical Inventory',
                 'nama_en' => 'Mechanical Inventory Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 52 */
@@ -428,7 +428,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Niaga',
                 'nama_en' => 'Trade Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 53 */
@@ -436,7 +436,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Administrasi & Umum',
                 'nama_en' => 'GA & Administration Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 54 */
@@ -444,7 +444,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Asisten Manager Sipil',
                 'nama_en' => 'Assistant Manager of Civil',
                 'alias' => NULL,
-                'level' => 5,
+                'level' => 6,
                 'is_direksi' => FALSE
             ],
             [ /* 55 */
@@ -452,7 +452,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Operasional & Bahan Bakar',
                 'nama_en' => 'Fuel & Operations Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 56 */
@@ -460,7 +460,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Lingkungan',
                 'nama_en' => 'Environment Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 57 */
@@ -468,7 +468,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor SDM & Administrasi',
                 'nama_en' => 'HR & Administration Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 58 */
@@ -476,7 +476,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Pemeliharaan Prediktif',
                 'nama_en' => 'Predictive Maintenance Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 59 */
@@ -484,7 +484,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor General & Consumable Inventory',
                 'nama_en' => 'General & Consumable Inventory Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 60 */
@@ -492,7 +492,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf Operasional & Bahan Bakar',
                 'nama_en' => 'Operational & Fuel Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 61 */
@@ -500,7 +500,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Tribology & NDT',
                 'nama_en' => 'Tribology & NDT Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 62 */
@@ -508,7 +508,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Mechanical Inventory',
                 'nama_en' => 'Mechanical Inventory Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 63 */
@@ -516,7 +516,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf CSR',
                 'nama_en' => 'CSR Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 64 */
@@ -524,7 +524,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Manager Operasional & Bahan Bakar',
                 'nama_en' => 'Operational & Fuel Manager',
                 'alias' => NULL,
-                'level' => 4,
+                'level' => 8,
                 'is_direksi' => FALSE
             ],
             [ /* 65 */
@@ -532,7 +532,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Warehouse Expert',
                 'nama_en' => 'Warehouse Expert',
                 'alias' => NULL,
-                'level' => 3,
+                'level' => 7,
                 'is_direksi' => FALSE
             ],
             [ /* 66 */
@@ -540,7 +540,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Supervisor Alat Berat',
                 'nama_en' => 'Heavy Machinery Supervisor',
                 'alias' => NULL,
-                'level' => 6,
+                'level' => 4,
                 'is_direksi' => FALSE
             ],
             [ /* 67 */
@@ -548,7 +548,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Asisten Manager LK3 & CSR',
                 'nama_en' => 'Asisstant Manager of LK3 & CSR',
                 'alias' => NULL,
-                'level' => 5,
+                'level' => 6,
                 'is_direksi' => FALSE
             ],
             [ /* 68 */
@@ -556,7 +556,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf Lingkungan',
                 'nama_en' => 'Environment Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 69 */
@@ -564,7 +564,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Asisten Manager Kimia & Laboratorium',
                 'nama_en' => 'Assistant Manager of Chemistry & Laboratory',
                 'alias' => NULL,
-                'level' => 5,
+                'level' => 6,
                 'is_direksi' => FALSE
             ],
             [ /* 70 */
@@ -572,7 +572,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf Electrical Inventory',
                 'nama_en' => 'Electrical Inventory Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 71 */
@@ -580,7 +580,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf Workshop',
                 'nama_en' => 'Workshop Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 72 */
@@ -588,7 +588,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf Pemeliharaan Prediktif',
                 'nama_en' => 'Predictive Maintenance Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
             [ /* 73 */
@@ -596,7 +596,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Asisten Sekretaris Site',
                 'nama_en' => 'Site Secretary Assistant',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 6,
                 'is_direksi' => FALSE
             ],
             [ /* 74 */
@@ -604,7 +604,7 @@ class SeederTabelJabatan extends Seeder
                 'nama' => 'Staf Administrasi',
                 'nama_en' => 'Administration Staff',
                 'alias' => NULL,
-                'level' => 7,
+                'level' => 1,
                 'is_direksi' => FALSE
             ],
         ]);

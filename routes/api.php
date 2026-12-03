@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\AdminHRD\PegawaiController;
+use App\Http\Controllers\AdminHRD\JabatanController;
+use App\Http\Controllers\AdminHRD\JabatanUnitController;
+use App\Http\Controllers\AdminHRD\JabatanUnitUserController;
 use App\Http\Controllers\AdminIT\PenggunaController;
 use App\Http\Controllers\Api\AuthController;
 use Illuminate\Support\Facades\Route;
@@ -24,8 +28,39 @@ Route::middleware(['user.log', 'auth:api', 'user.agent'])->group(function () {
     Route::prefix('admin-hrd')
         ->middleware('module.access:admin hrd')
         ->group(function () {
-            // Contoh endpoint admin HRD
-            // Route::post('/pegawai', [PegawaiController::class, 'index']);
-            // Route::post('/pegawai/detail', [PegawaiController::class, 'show']);
+            Route::post('/pegawai', [PegawaiController::class, 'index']);
+            Route::post('/pegawai/detail', [PegawaiController::class, 'show']);
+            Route::post('/pegawai/ubah', [PegawaiController::class, 'update']);
+            Route::post('/pegawai/jabatan/ubah', [PegawaiController::class, 'updateJabatan']);
+            Route::post('/pegawai/jabatan/tambah', [PegawaiController::class, 'tambahJabatan']);
+
+            Route::prefix('jabatan')->group(function () {
+                Route::post('/', [JabatanController::class, 'index']);
+                Route::post('/detail', [JabatanController::class, 'show']);
+                Route::post('/tambah', [JabatanController::class, 'store']);
+                Route::post('/ubah', [JabatanController::class, 'update']);
+                Route::post('/hapus', [JabatanController::class, 'destroy']);
+            });
+
+            Route::prefix('jabatan-unit')
+                ->controller(JabatanUnitController::class)
+                ->group(function () {
+                    Route::post('/', 'index');
+                    Route::get('/{id}', 'show');
+                    Route::post('/tambah', 'store');
+                    Route::post('/ubah', 'update');
+                    Route::post('/hapus', 'destroy');
+                });
+
+            Route::prefix('jabatan-unit-user')
+                ->controller(JabatanUnitUserController::class)
+                ->group(function () {
+                    Route::post('/', 'index');
+                    Route::get('/{id}', 'show');
+                    Route::post('/tambah', 'store');
+                    Route::post('/ubah', 'update');
+                    Route::post('/hapus', 'destroy');
+                });
+
         });
 });

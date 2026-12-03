@@ -11,12 +11,10 @@ class LevelKaryawan extends Model
 
     protected $table = 'level_karyawan';
     protected $connection = 'master_sys';
-    protected $fillable = [
-        'kode',
-        'nama',
-        'level',
-        'created_by',
-        'updated_by',
-        'deleted_by'
-    ];
+    protected $fillable = ['kode', 'nama', 'level', 'created_by', 'updated_by', 'deleted_by'];
+
+    public function jabatan()
+    {
+        return $this->hasMany(Jabatan::class, 'level', 'id');
+    }
 }
