@@ -2,7 +2,6 @@
 
 namespace App\Helpers;
 
-use App\Models\Master\UserGrupModul;
 use App\Models\ELembur\PenerimaLembur;
 use App\Models\EReimburse\PejabatPemeriksaReimburse;
 use App\Models\ECuti\PenerimaCuti;
@@ -10,70 +9,181 @@ use App\Models\ELPD\PenerimaLPD;
 
 trait Helper
 {
+    /**
+     * Mengubah nama Jabatan Unit.
+     */
     protected function convertNamaJabatanUnit($ju, $bahasa = BAHASA_INDONESIA)
     {
-        if ($ju->is_nama_jabatan_unit) $nama_ju = $bahasa == BAHASA_INDONESIA ? $ju->jabatan->nama . ' ' . $ju->unit->nama : (isset($ju->jabatan->nama_en) ? $ju->jabatan->nama_en . ' of ' . $ju->unit->nama : $ju->jabatan->nama . ' ' . $ju->unit->nama);
-        else $nama_ju = $bahasa == BAHASA_INDONESIA ? $ju->jabatan->nama : (isset($ju->jabatan->nama_en) ? $ju->jabatan->nama_en : $ju->jabatan->nama);
+        $jabatan = $ju->jabatan ?? null;
+        $unit = $ju->unit ?? null;
 
-        return $nama_ju;
+        $namaJabatan = $bahasa == BAHASA_INDONESIA
+            ? ($jabatan->nama ?? '')
+            : ($jabatan->nama_en ?? $jabatan->nama ?? '');
+
+        if ($ju->is_nama_jabatan_unit ?? false) {
+            $namaUnit = $unit->nama ?? '';
+
+            if ($bahasa != BAHASA_INDONESIA && !empty($jabatan->nama_en)) {
+                return trim($jabatan->nama_en . ' of ' . $namaUnit);
+            }
+
+            return trim($namaJabatan . ' ' . $namaUnit);
+        }
+
+        return trim($namaJabatan);
     }
 
+    /**
+     * Mengubah nama pejabat berdasarkan Jabatan Unit User.
+     */
     protected function convertNamaPejabat($juu, $bahasa = BAHASA_INDONESIA)
     {
-        if (isset($juu->id_unit_khusus)) $nama_juu = $bahasa == BAHASA_INDONESIA ? $juu->jabatan_unit->jabatan->nama . ' ' . $juu->unit_khusus->nama : (isset($juu->jabatan_unit->jabatan->nama_en) ? $juu->jabatan_unit->jabatan->nama_en . ' ' . $juu->unit_khusus->nama : $juu->jabatan_unit->jabatan->nama . ' ' . $juu->unit_khusus->nama);
-        elseif ($juu->jabatan_unit->is_nama_jabatan_unit) $nama_juu = $bahasa == BAHASA_INDONESIA ? $juu->jabatan_unit->jabatan->nama . ' ' . $juu->jabatan_unit->unit->nama : (isset($juu->jabatan_unit->jabatan->nama_en) ? $juu->jabatan_unit->jabatan->nama_en . ' ' . $juu->jabatan_unit->unit->nama : $juu->jabatan_unit->jabatan->nama . ' ' . $juu->jabatan_unit->unit->nama);
-        else $nama_juu = $bahasa == BAHASA_INDONESIA ? $juu->jabatan_unit->jabatan->nama : (isset($juu->jabatan_unit->jabatan->nama_en) ? $juu->jabatan_unit->jabatan->nama_en : $juu->jabatan_unit->jabatan->nama);
+        $jabatanUnit = $juu->jabatan_unit ?? null;
+        $jabatan = $jabatanUnit->jabatan ?? null;
+        $unit = $jabatanUnit->unit ?? null;
+        $unitKhusus = $juu->unit_khusus ?? null;
 
-        if ($juu->id_jenis_juu == JENIS_JKU_DELEGASI) $nama_juu = 'Kuasa - ' . $nama_juu;
+        $namaJabatan = $bahasa == BAHASA_INDONESIA
+            ? ($jabatan->nama ?? '')
+            : ($jabatan->nama_en ?? $jabatan->nama ?? '');
 
-        return $nama_juu;
+        if (!empty($juu->id_unit_khusus)) {
+            $namaUnit = $unitKhusus->nama ?? '';
+
+            $nama = trim($namaJabatan . ' ' . $namaUnit);
+        } elseif ($jabatanUnit->is_nama_jabatan_unit ?? false) {
+            $namaUnit = $unit->nama ?? '';
+
+            if ($bahasa != BAHASA_INDONESIA && !empty($jabatan->nama_en)) {
+                $nama = trim($jabatan->nama_en . ' ' . $namaUnit);
+            } else {
+                $nama = trim($namaJabatan . ' ' . $namaUnit);
+            }
+        } else {
+            $nama = trim($namaJabatan);
+        }
+
+        if (($juu->id_jenis_juu ?? null) == JENIS_JKU_DELEGASI) {
+            $nama = 'Kuasa - ' . $nama;
+        }
+
+        return $nama;
     }
 
+    /**
+     * Mengubah nama tampilan pejabat.
+     */
     protected function convertNamaTampilanPejabat($juu, $bahasa = BAHASA_INDONESIA)
     {
-        if ($juu->jabatan_unit->is_nama_jabatan_unit) $nama_juu = $bahasa == BAHASA_INDONESIA ? $juu->jabatan_unit->jabatan->nama . ' ' . (isset($juu->jabatan_unit->unit->tampilan) ? $juu->jabatan_unit->unit->tampilan : $juu->jabatan_unit->unit->nama) : (isset($juu->jabatan_unit->jabatan->nama_en) ? $juu->jabatan_unit->jabatan->nama_en . ' of ' . (isset($juu->jabatan_unit->unit->tampilan) ? $juu->jabatan_unit->unit->tampilan : $juu->jabatan_unit->unit->nama) : $juu->jabatan_unit->jabatan->nama . ' ' . (isset($juu->jabatan_unit->unit->tampilan) ? $juu->jabatan_unit->unit->tampilan : $juu->jabatan_unit->unit->nama));
-        else $nama_juu = $bahasa == BAHASA_INDONESIA ? $juu->jabatan_unit->jabatan->nama : (isset($juu->jabatan_unit->jabatan->nama_en) ? $juu->jabatan_unit->jabatan->nama_en : $juu->jabatan_unit->jabatan->nama);
+        $jabatanUnit = $juu->jabatan_unit ?? null;
+        $jabatan = $jabatanUnit->jabatan ?? null;
+        $unit = $jabatanUnit->unit ?? null;
 
-        if ($juu->id_jenis_juu == JENIS_JKU_DELEGASI) $nama_juu = 'Kuasa - ' . $nama_juu;
+        $namaJabatan = $bahasa == BAHASA_INDONESIA
+            ? ($jabatan->nama ?? '')
+            : ($jabatan->nama_en ?? $jabatan->nama ?? '');
 
-        return $nama_juu;
+        if ($jabatanUnit->is_nama_jabatan_unit ?? false) {
+            $namaUnit = $unit->tampilan
+                ?? $unit->nama
+                ?? '';
+
+            if ($bahasa != BAHASA_INDONESIA && !empty($jabatan->nama_en)) {
+                $nama = trim($jabatan->nama_en . ' of ' . $namaUnit);
+            } else {
+                $nama = trim($namaJabatan . ' ' . $namaUnit);
+            }
+        } else {
+            $nama = trim($namaJabatan);
+        }
+
+        if (($juu->id_jenis_juu ?? null) == JENIS_JKU_DELEGASI) {
+            $nama = 'Kuasa - ' . $nama;
+        }
+
+        return $nama;
     }
 
+    /**
+     * Mengubah timestamp menjadi format tanggal dan waktu Indonesia.
+     */
     protected function convertToIndonesiaTime($date)
     {
-        $tanggal = date('j', $date);
-        $bulan = date('n', $date);
-        $tahun = date('Y', $date);
-        $pukul = date('H:i', $date);
+        if (empty($date)) {
+            return null;
+        }
 
-        return $tanggal.' '.NAMA_BULAN[$bulan].' '.$tahun.' '.$pukul;
+        $timestamp = is_numeric($date) ? (int) $date : strtotime($date);
+
+        if ($timestamp === false) {
+            return null;
+        }
+
+        $tanggal = date('j', $timestamp);
+        $bulan = date('n', $timestamp);
+        $tahun = date('Y', $timestamp);
+        $pukul = date('H:i', $timestamp);
+
+        return $tanggal . ' ' . NAMA_BULAN[$bulan] . ' ' . $tahun . ' ' . $pukul;
     }
 
+    /**
+     * Mengubah timestamp menjadi format tanggal Indonesia.
+     */
     protected function convertToIndonesiaDate($date)
     {
-        $tanggal = date('j', $date);
-        $bulan = date('n', $date);
-        $tahun = date('Y', $date);
+        if (empty($date)) {
+            return null;
+        }
 
-        return $tanggal.' '.NAMA_BULAN[$bulan].' '.$tahun;
+        $timestamp = is_numeric($date) ? (int) $date : strtotime($date);
+
+        if ($timestamp === false) {
+            return null;
+        }
+
+        $tanggal = date('j', $timestamp);
+        $bulan = date('n', $timestamp);
+        $tahun = date('Y', $timestamp);
+
+        return $tanggal . ' ' . NAMA_BULAN[$bulan] . ' ' . $tahun;
     }
 
+    /**
+     * Mengubah timestamp menjadi format tanggal Inggris.
+     */
     protected function convertToEnglishDate($date)
     {
-        $tanggal = date('j', $date);
-        $bulan = date('F', $date);
-        $tahun = date('Y', $date);
+        if (empty($date)) {
+            return null;
+        }
 
-        return $bulan.' '.$tanggal.', '.$tahun;
+        $timestamp = is_numeric($date) ? (int) $date : strtotime($date);
+
+        if ($timestamp === false) {
+            return null;
+        }
+
+        $tanggal = date('j', $timestamp);
+        $bulan = date('F', $timestamp);
+        $tahun = date('Y', $timestamp);
+
+        return $bulan . ' ' . $tanggal . ', ' . $tahun;
     }
 
-    protected function cekGrupHRD($id_juu = NULL)
+    /**
+     * Mengecek apakah JUU terdaftar dalam grup HRD.
+     */
+    protected function cekGrupHRD($id_juu = null)
     {
-        if (PenerimaLembur::where('id_juu', $id_juu)->count()) return true;
-        if (PejabatPemeriksaReimburse::where('id_juu', $id_juu)->count()) return true;
-        if (PenerimaCuti::where('id_juu', $id_juu)->count()) return true;
-        if (PenerimaLPD::where('id_juu', $id_juu)->count()) return true;
+        if (empty($id_juu)) {
+            return false;
+        }
 
-        return false;
+        return PenerimaLembur::where('id_juu', $id_juu)->exists()
+            || PejabatPemeriksaReimburse::where('id_juu', $id_juu)->exists()
+            || PenerimaCuti::where('id_juu', $id_juu)->exists()
+            || PenerimaLPD::where('id_juu', $id_juu)->exists();
     }
 }

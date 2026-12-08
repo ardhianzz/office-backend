@@ -67,7 +67,7 @@ define('BELUM_MEMILIKI_HAK_AKSES', 401);
 define('DATA_TIDAK_DITEMUKAN', 404);
 
 /* STATUS SURAT */
-define('DRAF', 1);
+define('DRAFT', 1);
 define('PROSES', 2);
 define('TERBIT', 3);
 define('BATAL', 4);

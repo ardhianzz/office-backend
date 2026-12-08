@@ -1,11 +1,12 @@
 <?php
 
-use App\Http\Controllers\AdminHRD\PegawaiController;
 use App\Http\Controllers\AdminHRD\JabatanController;
+use App\Http\Controllers\AdminHRD\PegawaiController;
 use App\Http\Controllers\AdminHRD\JabatanUnitController;
 use App\Http\Controllers\AdminHRD\JabatanUnitUserController;
 use App\Http\Controllers\AdminIT\PenggunaController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Surat\SuratController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login']);
@@ -63,4 +64,18 @@ Route::middleware(['user.log', 'auth:api', 'user.agent'])->group(function () {
                 });
 
         });
+
+    Route::prefix('e-letter')
+    ->middleware('module.access:pegawai')
+    ->group(function () {
+        Route::prefix('surat')->controller(SuratController::class)->group(function () {
+            Route::post('/sk/tambah', 'store');
+            Route::post('/sk/ubah', 'ubah');
+            Route::post('/sk/kirim', 'kirim');
+            Route::post('/sk/periksa', 'periksa');
+            Route::post('sk/daftar/draft', 'daftarDokumenKeluarDraf');
+            Route::post('sk/daftar/perlu-proses', 'daftarDokumenKeluarPerluProses');
+            Route::post('sk/daftar/monitor', 'daftarDokumenKeluarMonitor');
+        });
+    });
 });
